@@ -1,35 +1,27 @@
 services:
-  haproxy-master:
+  haproxy:
     image: haproxy:2.8
     container_name: haproxy-master
     ports:
       - "8080:8080"
     volumes:
-      - ./haproxy-master.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
-
-  haproxy-backup:
-    image: haproxy:2.8
-    container_name: haproxy-backup
-    ports:
-      - "8081:8081"
-    volumes:
-      - ./haproxy-backup.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
 
   keepalived-master:
     image: osixia/keepalived:2.0.20
-    container_name: keepalived-master
+    network_mode: host
     cap_add:
       - NET_ADMIN
-      - NET_BROADCAST
+      - NET_RAW
     volumes:
       - ./keepalived-master.conf:/keepalived.conf:ro
 
   keepalived-backup:
     image: osixia/keepalived:2.0.20
-    container_name: keepalived-backup
+    network_mode: host
     cap_add:
       - NET_ADMIN
-      - NET_BROADCAST
+      - NET_RAW
     volumes:
       - ./keepalived-backup.conf:/keepalived.conf:ro
 
